@@ -1,67 +1,79 @@
-### grep
+### rg / grep
 
 ### search where
 ```
--r - recursive                          grep -r "text" .
--R - recursive + follow symlinks        grep -R "text" ~/.config
---include - only these files            grep -r --include="*.md" "text" .
---exclude - skip these files            grep -r --exclude="*.log" "text" .
---exclude-dir - skip dir                grep -r --exclude-dir=.git "text" .
+rg                                  grep                                      # what
+----------------------------------- ----------------------------------------- ------------------------------
+rg "text"                           grep -r "text" .                          # recursive
+rg -L "text" ~/.config              grep -R "text" ~/.config                  # recursive + follow symlinks
+rg -g "*.md" "text"                 grep -r --include="*.md" "text" .         # only these files
+rg -g '!*.log' "text"               grep -r --exclude="*.log" "text" .        # skip these files
+rg -g '!dist' "text"                grep -r --exclude-dir=dist "text" .       # skip dir
 ```
 
 ### match
 ```
--i - case insensitive                   grep -i "text" file
--w - whole word                         grep -w "cat" file
--x - whole line                         grep -x "done" file
--v - invert (lines without match)       grep -v "#" file
--e - several patterns                   grep -e "foo" -e "bar" file
--f - patterns from file                 grep -f patterns.txt file
--E - extended regex (| + ? {})          grep -E "foo|bar" file
--F - fixed string, no regex             grep -F "a.b*c" file
--P - perl regex (\d, lookahead)         grep -P "\d{3}" file
+rg                                  grep                                      # what
+----------------------------------- ----------------------------------------- ------------------------------
+rg -i "text" file                   grep -i "text" file                       # case insensitive
+rg -w "cat" file                    grep -w "cat" file                        # whole word
+rg -x "done" file                   grep -x "done" file                       # whole line
+rg -v "#" file                      grep -v "#" file                          # invert (lines without match)
+rg -e "foo" -e "bar" file           grep -e "foo" -e "bar" file               # several patterns
+rg -f patterns.txt file             grep -f patterns.txt file                 # patterns from file
+rg "foo|bar" file                   grep -E "foo|bar" file                    # extended regex (| + ? {})
+rg -F "a.b*c" file                  grep -F "a.b*c" file                      # fixed string, no regex
+rg -P "\d{3}" file                  grep -P "\d{3}" file                      # perl regex (\d, lookahead)
 ```
 
 ### output
 ```
--n - line number                        grep -n "text" file
--l - only files with match              grep -rl "text" .
--L - only files without match           grep -rL "text" .
--c - count per file (shows :0 too)      grep -rc "text" . | grep -v ':0$'
--o - only matched part                  grep -o "[0-9]\+" file
--h - no file names                      grep -rh "text" .
--H - always file names                  grep -H "text" file
--m N - stop after N matches             grep -m 1 "text" file
--q - quiet, only exit status            grep -q "text" file && echo found
--s - no "No such file" errors           grep -s "text" *
---color - highlight                     grep --color=auto "text" file
+rg                                  grep                                      # what
+----------------------------------- ----------------------------------------- ------------------------------
+rg -n "text" file                   grep -n "text" file                       # line number (rg: default in terminal)
+rg -l "text"                        grep -rl "text" .                         # only files with match
+rg --files-without-match "text"     grep -rL "text" .                         # only files without match
+rg -c "text"                        grep -rc "text" . | grep -v ':0$'         # count per file, no :0
+rg -o "[0-9]+" file                 grep -o "[0-9]\+" file                    # only matched part
+rg -I "text"                        grep -rh "text" .                         # no file names
+rg -H "text" file                   grep -H "text" file                       # always file names
+rg -m 1 "text" file                 grep -m 1 "text" file                     # stop after N matches
+rg -q "text" file && echo found     grep -q "text" file && echo found         # quiet, only exit status
+rg --no-messages "text" *           grep -s "text" *                          # no "No such file" errors
+rg --color=auto "text" file         grep --color=auto "text" file             # highlight
 ```
 
 ### context
 ```
--A N - N lines after                    grep -A 2 "text" file
--B N - N lines before                   grep -B 2 "text" file
--C N - N lines before and after         grep -r -C 1 "text" .
+rg                                  grep                                      # what
+----------------------------------- ----------------------------------------- ------------------------------
+rg -A 2 "text" file                 grep -A 2 "text" file                     # N lines after
+rg -B 2 "text" file                 grep -B 2 "text" file                     # N lines before
+rg -C 1 "text"                      grep -r -C 1 "text" .                     # N lines before and after
 ```
 
 ### regex
 ```
-^ - start of line                       grep "^#" file
-$ - end of line                         grep "done$" file
-. - any character                       grep "c.t" file
-[a-z] - range                           grep "[0-9]" file
-[^a-z] - not in range                   grep "[^a-z]" file
-\<text - word starts with               grep "\<un" file
-text\> - word ends with                 grep "ing\>" file
-* - 0 or more                           grep "ab*c" file
-a|b - a or b (with -E)                  grep -E "cat|dog" file
+rg                                  grep                                      # what
+----------------------------------- ----------------------------------------- ------------------------------
+rg "^#" file                        grep "^#" file                            # ^ - start of line
+rg "done$" file                     grep "done$" file                         # $ - end of line
+rg "c.t" file                       grep "c.t" file                           # . - any character
+rg "[0-9]" file                     grep "[0-9]" file                         # [a-z] - range
+rg "[^a-z]" file                    grep "[^a-z]" file                        # [^a-z] - not in range
+rg "\bun" file                      grep "\<un" file                          # word starts with
+rg "ing\b" file                     grep "ing\>" file                         # word ends with
+rg "ab*c" file                      grep "ab*c" file                          # * - 0 or more
+rg "cat|dog" file                   grep -E "cat|dog" file                    # a or b
 ```
 
 ### examples
 ```
-grep -rn "text" .                       # recursive with line numbers
-grep -rli "text" .                      # file names, case insensitive
-ps aux | grep -v grep | grep nginx      # filter command output
-grep -v "^$" file                       # remove empty lines
-grep -v "^#" file | grep -v "^$"        # config without comments
+rg                                  grep                                      # what
+----------------------------------- ----------------------------------------- ------------------------------
+rg -n "text"                        grep -rn "text" .                         # recursive with line numbers
+rg -li "text"                       grep -rli "text" .                        # file names, case insensitive
+ps aux | rg -v rg | rg nginx        ps aux | grep -v grep | grep nginx        # filter command output
+rg -v "^$" file                     grep -v "^$" file                         # remove empty lines
+rg -v '^#|^$' file                  grep -v "^#" file | grep -v "^$"          # config without comments
 ```
