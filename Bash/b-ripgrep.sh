@@ -12,6 +12,8 @@ skip dir                                grep -rn --exclude-dir=dist "text" .    
 a or b                                  grep -rnE "a|b" .                       rg "a|b"
 files without match                     grep -rL "text" .                       rg --files-without-match "text"
 fixed string, no regex                  grep -rnF "add_action(" .               rg -F "add_action("
+no line number                          grep -r "text" .                        rg -N "text"
+no line number, no file name            grep -rh "text" .                       rg -NI "text"
 ```
 
 ### same flags
