@@ -1,131 +1,212 @@
 ### rg / grep
 
-### search where
+### где искать
 ```
-rg                                  grep                                      # what
+rg                                  grep                                      # что делает
 ----------------------------------- ----------------------------------------- ------------------------------
-rg "text"                           grep -r "text" .                          # recursive
-rg -L "text" ~/.config              grep -R "text" ~/.config                  # recursive + follow symlinks
-rg -g "*.md" "text"                 grep -r --include="*.md" "text" .         # only these files
-rg -g '!*.log' "text"               grep -r --exclude="*.log" "text" .        # skip these files
-rg -g '!dist' "text"                grep -r --exclude-dir=dist "text" .       # skip dir
+rg "text"                           grep -r "text" .                          # рекурсивно
+rg -L "text" ~/.config              grep -R "text" ~/.config                  # рекурсивно + переходить по симлинкам
+rg -g "*.md" "text"                 grep -r --include="*.md" "text" .         # только эти файлы
+rg -g '!*.log' "text"               grep -r --exclude="*.log" "text" .        # пропустить эти файлы
+rg -g '!dist' "text"                grep -r --exclude-dir=dist "text" .       # пропустить папку
 ```
 
-### match
+### совпадение
 ```
-rg                                  grep                                      # what
+rg                                  grep                                      # что делает
 ----------------------------------- ----------------------------------------- ------------------------------
-rg -i "text" file                   grep -i "text" file                       # case insensitive
-rg -w "cat" file                    grep -w "cat" file                        # whole word
-rg -x "done" file                   grep -x "done" file                       # whole line
-rg -v "#" file                      grep -v "#" file                          # invert (lines without match)
-rg -e "foo" -e "bar" file           grep -e "foo" -e "bar" file               # several patterns
-rg -f patterns.txt file             grep -f patterns.txt file                 # patterns from file
-rg "foo|bar" file                   grep -E "foo|bar" file                    # extended regex (| + ? {})
-rg -F "a.b*c" file                  grep -F "a.b*c" file                      # fixed string, no regex
+rg -i "text" file                   grep -i "text" file                       # без учёта регистра
+rg -w "cat" file                    grep -w "cat" file                        # слово целиком
+rg -x "done" file                   grep -x "done" file                       # строка целиком
+rg -v "#" file                      grep -v "#" file                          # наоборот (строки без совпадения)
+rg -e "foo" -e "bar" file           grep -e "foo" -e "bar" file               # несколько шаблонов
+rg -f patterns.txt file             grep -f patterns.txt file                 # шаблоны из файла
+rg "foo|bar" file                   grep -E "foo|bar" file                    # расширенный regex (| + ? {})
+rg -F "a.b*c" file                  grep -F "a.b*c" file                      # обычный текст, без regex
 rg -P "\d{3}" file                  grep -P "\d{3}" file                      # perl regex (\d, lookahead)
 ```
 
-### output
+### вывод
 ```
-rg                                  grep                                      # what
+rg                                  grep                                      # что делает
 ----------------------------------- ----------------------------------------- ------------------------------
-rg -n "text" file                   grep -n "text" file                       # line number (rg: default in terminal)
-rg -l "text"                        grep -rl "text" .                         # only files with match
-rg --files-without-match "text"     grep -rL "text" .                         # only files without match
-rg -c "text"                        grep -rc "text" . | grep -v ':0$'         # count per file, no :0
-rg -o "[0-9]+" file                 grep -o "[0-9]\+" file                    # only matched part
-rg -I "text"                        grep -rh "text" .                         # no file names
-rg -H "text" file                   grep -H "text" file                       # always file names
-rg -m 1 "text" file                 grep -m 1 "text" file                     # stop after N matches
-rg -q "text" file && echo found     grep -q "text" file && echo found         # quiet, only exit status
-rg --no-messages "text" *           grep -s "text" *                          # no "No such file" errors
-rg --color=auto "text" file         grep --color=auto "text" file             # highlight
+rg -n "text" file                   grep -n "text" file                       # номер строки (rg: в терминале по умолчанию)
+rg -l "text"                        grep -rl "text" .                         # только файлы с совпадением
+rg --files-without-match "text"     grep -rL "text" .                         # только файлы без совпадения
+rg -c "text"                        grep -rc "text" . | grep -v ':0$'         # количество по файлам, без :0
+rg -o "[0-9]+" file                 grep -o "[0-9]\+" file                    # только совпавшая часть
+rg -I "text"                        grep -rh "text" .                         # без имён файлов
+rg -H "text" file                   grep -H "text" file                       # всегда с именем файла
+rg -m 1 "text" file                 grep -m 1 "text" file                     # остановиться после N совпадений
+rg -q "text" file && echo found     grep -q "text" file && echo found         # без вывода, только код возврата
+rg --no-messages "text" *           grep -s "text" *                          # без ошибок "No such file"
+rg --color=auto "text" file         grep --color=auto "text" file             # подсветка
 ```
 
-### context
+### контекст
 ```
-rg                                  grep                                      # what
+rg                                  grep                                      # что делает
 ----------------------------------- ----------------------------------------- ------------------------------
-rg -A 2 "text" file                 grep -A 2 "text" file                     # N lines after
-rg -B 2 "text" file                 grep -B 2 "text" file                     # N lines before
-rg -C 1 "text"                      grep -r -C 1 "text" .                     # N lines before and after
+rg -A 2 "text" file                 grep -A 2 "text" file                     # N строк после
+rg -B 2 "text" file                 grep -B 2 "text" file                     # N строк до
+rg -C 1 "text"                      grep -r -C 1 "text" .                     # N строк до и после
 ```
 
 ### regex
 ```
-rg                                  grep                                      # what
+rg                                  grep                                      # что делает
 ----------------------------------- ----------------------------------------- ------------------------------
-rg "^#" file                        grep "^#" file                            # ^ - start of line
-rg "done$" file                     grep "done$" file                         # $ - end of line
-rg "c.t" file                       grep "c.t" file                           # . - any character
-rg "[0-9]" file                     grep "[0-9]" file                         # [a-z] - range
-rg "[^a-z]" file                    grep "[^a-z]" file                        # [^a-z] - not in range
-rg "\bun" file                      grep "\<un" file                          # word starts with
-rg "ing\b" file                     grep "ing\>" file                         # word ends with
-rg "ab*c" file                      grep "ab*c" file                          # * - 0 or more
-rg "cat|dog" file                   grep -E "cat|dog" file                    # a or b
+rg "^#" file                        grep "^#" file                            # ^ - начало строки
+rg "done$" file                     grep "done$" file                         # $ - конец строки
+rg "c.t" file                       grep "c.t" file                           # . - любой символ
+rg "[0-9]" file                     grep "[0-9]" file                         # [a-z] - диапазон
+rg "[^a-z]" file                    grep "[^a-z]" file                        # [^a-z] - не из диапазона
+rg "\bun" file                      grep "\<un" file                          # слово начинается с
+rg "ing\b" file                     grep "ing\>" file                         # слово заканчивается на
+rg "ab*c" file                      grep "ab*c" file                          # * - 0 или больше
+rg "cat|dog" file                   grep -E "cat|dog" file                    # a или b
 ```
 
-### ( ) - group
+### ( ) - группа
 ```
-rg                                  grep                                      # what
+rg                                  grep                                      # что делает
 ----------------------------------- ----------------------------------------- ------------------------------
-rg "(cat|dog)s" file                grep -E "(cat|dog)s" file                 # cats or dogs
-rg "^(GET|POST) /" file             grep -E "^(GET|POST) /" file              # line starts with GET / or POST /
+rg "(cat|dog)s" file                grep -E "(cat|dog)s" file                 # cats или dogs
+rg "^(GET|POST) /" file             grep -E "^(GET|POST) /" file              # строка начинается с GET / или POST /
 rg "(ab)+" file                     grep -E "(ab)+" file                      # ab, abab, ababab
-rg "colou?r(ed)?" file              grep -E "colou?r(ed)?" file               # optional part
-rg -P "\b(\w+) \1\b" file           grep -P "\b(\w+) \1\b" file               # repeated word: the the
+rg "colou?r(ed)?" file              grep -E "colou?r(ed)?" file               # необязательная часть
+rg -P "\b(\w+) \1\b" file           grep -P "\b(\w+) \1\b" file               # повтор слова: the the
 ```
 
-### ( ) - literal, find the brackets themselves
+### ( ) - буквально, найти сами скобки
 ```
-rg                                  grep                                      # what
+rg                                  grep                                      # что делает
 ----------------------------------- ----------------------------------------- ------------------------------
-rg "foo\(" file                     grep "foo(" file                          # literal (
-rg -F "foo()" file                  grep -F "foo()" file                      # literal, no escaping
+rg "foo\(" file                     grep "foo(" file                          # сама скобка (
+rg -F "foo()" file                  grep -F "foo()" file                      # обычный текст, без экранирования
 ```
 
 ```
-                                    group        literal
+                                    группа       сама скобка
 ----------------------------------- ------------ ------------
 rg, grep -E, grep -P                ( )          \( \)
-grep (no flags)                     \( \)        ( )
+grep (без флагов)                   \( \)        ( )
 
-# always quote the pattern, or the shell will parse ( ) itself
+# шаблон всегда в кавычках, иначе shell сам обработает ( )
 ```
 
-### [ ] vs ( )
+### [ ] или ( )
 ```
-[ ] - ONE char from the set         ( ) - several chars as one unit
+[ ] - ОДИН символ из набора         ( ) - несколько символов как одно целое
 ----------------------------------- -----------------------------------------
-[abc] = [cba]  order not important  (abc) != (cba)  order important
-[ab]   or between chars, no |       (cat|dog)  or between words, with |
-[a-z]  range                        (a-z)  no range, literal text a-z
-[^0-9] not in set                   no negation
-[ab]+  repeat any char of the set   (ab)+  repeat the whole group
-works in grep without -E            needs grep -E or \( \)
+[abc] = [cba]  порядок не важен     (abc) != (cba)  порядок важен
+[ab]   "или" между символами, без | (cat|dog)  "или" между словами, через |
+[a-z]  диапазон                     (a-z)  не диапазон, буквальный текст a-z
+[^0-9] не из набора                 отрицания нет
+[ab]+  повтор любого символа набора (ab)+  повтор всей группы
+работает в grep без -E              нужен grep -E или \( \)
 ```
 
 ```
-rg                                  grep                                      # what
+rg                                  grep                                      # что делает
 ----------------------------------- ----------------------------------------- ------------------------------
-rg "[cat]" file                     grep "[cat]" file                         # one char: c or a or t
-rg "(cat)" file                     grep -E "(cat)" file                      # the sequence cat
-rg "gr[ae]y" file                   grep "gr[ae]y" file                       # gray or grey
-rg "gr(a|e)y" file                  grep -E "gr(a|e)y" file                   # same, but longer
+rg "[cat]" file                     grep "[cat]" file                         # один символ: c, a или t
+rg "(cat)" file                     grep -E "(cat)" file                      # последовательность cat
+rg "gr[ae]y" file                   grep "gr[ae]y" file                       # gray или grey
+rg "gr(a|e)y" file                  grep -E "gr(a|e)y" file                   # то же самое, но длиннее
 rg "[ab]+" file                     grep -E "[ab]+" file                      # a, b, abba, bbb
 rg "(ab)+" file                     grep -E "(ab)+" file                      # ab, abab
-rg "[cat|dog]" file                 grep "[cat|dog]" file                     # mistake: one char of c a t | d o g
+rg "[cat|dog]" file                 grep "[cat|dog]" file                     # ошибка: один символ из c a t | d o g
 ```
 
-### examples
+### квантификаторы - сколько раз повторить
+Квантификатор стоит ПОСЛЕ символа и говорит, сколько раз этот символ может идти подряд.
+
 ```
-rg                                  grep                                      # what
+ab+c
+ ││
+ │└─ + относится только к b: "одна b или больше"
+ └── буква, которую повторяем
+
+a - ровно одна, потом b - сколько скажет квантификатор, потом c - ровно одна
+```
+
+```
+знак     сколько раз      пример     читается как          подходит              не подходит
+-------- ---------------- ---------- --------------------- --------------------- ---------------------
+*        0 или больше     ab*c       b сколько угодно      ac abc abbc abbbc     -
++        1 или больше     ab+c       хотя бы одна b        abc abbc abbbc        ac
+?        0 или 1          ab?c       b может не быть       ac abc                abbc abbbc
+{2}      ровно 2          ab{2}c     ровно две b           abbc                  ac abc abbbc
+{2,}     2 или больше     ab{2,}c    минимум две b         abbc abbbc abbbbc     ac abc
+{0,2}    от 0 до 2        ab{0,2}c   максимум две b        ac abc abbc           abbbc abbbbc
+{2,3}    от 2 до 3        ab{2,3}c   две или три b         abbc abbbc            ac abc abbbbc
+```
+
+```
+# примеры из жизни
+rg                                  grep                                      # что найдёт
 ----------------------------------- ----------------------------------------- ------------------------------
-rg -n "text"                        grep -rn "text" .                         # recursive with line numbers
-rg -li "text"                       grep -rli "text" .                        # file names, case insensitive
-ps aux | rg -v rg | rg nginx        ps aux | grep -v grep | grep nginx        # filter command output
-rg -v "^$" file                     grep -v "^$" file                         # remove empty lines
-rg -v '^#|^$' file                  grep -v "^#" file | grep -v "^$"          # config without comments
+rg "go*gle" file                    grep "go*gle" file                        # ggle, gogle, google, gooogle
+rg "[0-9]+" file                    grep -E "[0-9]+" file                     # любое число: 7, 42, 2024
+rg "https?://" file                 grep -E "https?://" file                  # http:// и https:// (s может не быть)
+rg "^[0-9]{4}$" file                grep -E "^[0-9]{4}$" file                 # ровно 4 цифры: 2024
+rg "^[0-9]{3}-[0-9]{4}$" file       grep -E "^[0-9]{3}-[0-9]{4}$" file        # телефон: 555-1234
+rg "@{2,}" file                     grep -E "@{2,}" file                      # @@ и больше подряд: a@@b
+rg "^.{0,5}$" file                  grep -E "^.{0,5}$" file                   # строки не длиннее 5 символов
+rg "^[0-9]{1,2}\.[0-9]{1,2}$" file  grep -E "^[0-9]{1,2}\.[0-9]{1,2}$" file   # день.месяц: 7.4, 12.05
+```
+
+```
+# действует только на ОДИН элемент перед ним
+ab{2}    abb      только b
+(ab){2}  abab     вся группа
+[ab]{2}  aa ab ba bb   каждый раз любой символ из набора
+.{2}     два любых символа
+
+# {n} считает повторы подряд (один за другим)
+@{2,}    @@       a@@b да, a@b@c нет
+@.*@     две @ в любом месте строки
+
+# {n} без якорей находит совпадение и внутри более длинной строки
+[0-9]{3}         12345 подходит (находит 123 внутри)
+^[0-9]{3}$       во всей строке только 3 цифры
+\b[0-9]{3}\b     3 цифры как отдельное слово
+
+# * и {0,m} допускают ноль раз, поэтому сами по себе подходят к любой строке
+a*       любая строка, используй a+
+
+# без пробелов внутри { }
+a{2,3}   работает везде
+a{2, 3}  работает в rg, но не в grep -E
+```
+
+```
+                                    квантификатор   сам символ
+----------------------------------- --------------- ---------------
+rg, grep -E, grep -P                * + ? {n}       \* \+ \? \{n\}
+grep (без флагов)                   * \+ \? \{n\}   \* + ? {n}
+
+# внутри [ ] это всегда обычные символы: [+*?]
+```
+
+```
+жадный (по умолчанию) - взять как можно больше, ленивый (добавить ?) - как можно меньше
+rg                                  grep                                      # что делает
+----------------------------------- ----------------------------------------- ------------------------------
+rg -o '".*"' file                   grep -o '".*"' file                       # "a" and "b" -> "a" and "b"
+rg -o '".*?"' file                  grep -oP '".*?"' file                     # "a" and "b" -> "a", "b"
+rg -o '"[^"]*"' file                grep -o '"[^"]*"' file                    # как ленивый, работает везде
+                                                                              # ленивые: *? +? ?? {n,m}?
+```
+
+### примеры
+```
+rg                                  grep                                      # что делает
+----------------------------------- ----------------------------------------- ------------------------------
+rg -n "text"                        grep -rn "text" .                         # рекурсивно с номерами строк
+rg -li "text"                       grep -rli "text" .                        # имена файлов, без учёта регистра
+ps aux | rg -v rg | rg nginx        ps aux | grep -v grep | grep nginx        # фильтр вывода команды
+rg -v "^$" file                     grep -v "^$" file                         # убрать пустые строки
+rg -v '^#|^$' file                  grep -v "^#" file | grep -v "^$"          # конфиг без комментариев
 ```
