@@ -67,6 +67,58 @@ rg "ab*c" file                      grep "ab*c" file                          # 
 rg "cat|dog" file                   grep -E "cat|dog" file                    # a or b
 ```
 
+### ( ) - group
+```
+rg                                  grep                                      # what
+----------------------------------- ----------------------------------------- ------------------------------
+rg "(cat|dog)s" file                grep -E "(cat|dog)s" file                 # cats or dogs
+rg "^(GET|POST) /" file             grep -E "^(GET|POST) /" file              # line starts with GET / or POST /
+rg "(ab)+" file                     grep -E "(ab)+" file                      # ab, abab, ababab
+rg "colou?r(ed)?" file              grep -E "colou?r(ed)?" file               # optional part
+rg -P "\b(\w+) \1\b" file           grep -P "\b(\w+) \1\b" file               # repeated word: the the
+```
+
+### ( ) - literal, find the brackets themselves
+```
+rg                                  grep                                      # what
+----------------------------------- ----------------------------------------- ------------------------------
+rg "foo\(" file                     grep "foo(" file                          # literal (
+rg -F "foo()" file                  grep -F "foo()" file                      # literal, no escaping
+```
+
+```
+                                    group        literal
+----------------------------------- ------------ ------------
+rg, grep -E, grep -P                ( )          \( \)
+grep (no flags)                     \( \)        ( )
+
+# always quote the pattern, or the shell will parse ( ) itself
+```
+
+### [ ] vs ( )
+```
+[ ] - ONE char from the set         ( ) - several chars as one unit
+----------------------------------- -----------------------------------------
+[abc] = [cba]  order not important  (abc) != (cba)  order important
+[ab]   or between chars, no |       (cat|dog)  or between words, with |
+[a-z]  range                        (a-z)  no range, literal text a-z
+[^0-9] not in set                   no negation
+[ab]+  repeat any char of the set   (ab)+  repeat the whole group
+works in grep without -E            needs grep -E or \( \)
+```
+
+```
+rg                                  grep                                      # what
+----------------------------------- ----------------------------------------- ------------------------------
+rg "[cat]" file                     grep "[cat]" file                         # one char: c or a or t
+rg "(cat)" file                     grep -E "(cat)" file                      # the sequence cat
+rg "gr[ae]y" file                   grep "gr[ae]y" file                       # gray or grey
+rg "gr(a|e)y" file                  grep -E "gr(a|e)y" file                   # same, but longer
+rg "[ab]+" file                     grep -E "[ab]+" file                      # a, b, abba, bbb
+rg "(ab)+" file                     grep -E "(ab)+" file                      # ab, abab
+rg "[cat|dog]" file                 grep "[cat|dog]" file                     # mistake: one char of c a t | d o g
+```
+
 ### examples
 ```
 rg                                  grep                                      # what
