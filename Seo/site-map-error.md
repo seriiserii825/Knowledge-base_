@@ -1,4 +1,7 @@
-Here is the solution I found First you create a php file (whitespacefix.php) on the wordpress root dictory with following content.
+## errors
+
+Here is the solution I found First you create a php file (whitespacefix.php) on
+the wordpress root dictory with following content.
 
 ```xml
 <?php
