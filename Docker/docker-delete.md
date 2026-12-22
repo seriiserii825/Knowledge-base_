@@ -4,6 +4,25 @@
 docker images -a
 ```
 
+## Delete compose project (container + volume) without docker-compose.yml
+
+`-p` = project name (column `NAME` in `docker compose ls`), goes before the subcommand
+
+```bash
+# find project name and folder
+docker compose ls -a
+
+# optional: dump the database while the container is running (postgres)
+docker exec <CONTAINER_NAME> sh -c 'pg_dumpall -U "${POSTGRES_USER:-postgres}"' > ~/backup.sql
+
+# delete containers and network, named volumes are kept
+docker compose -p <PROJECT_NAME> down
+
+# find and delete the volume (irreversible!)
+docker volume ls --filter label=com.docker.compose.project=<PROJECT_NAME>
+docker volume rm <VOLUME_NAME>
+```
+
 ## See all the existing containers
 
 ```bash
@@ -53,15 +72,15 @@ docker rmi -f $(docker images -a -q)
 
 ## stop all running containers
 
-````bash
+```bash
 docker stop $(docker ps -aq)
-    ```
+```
 
 ## Delete both all stopped containers and images in a single command
 
 ```bash
 docker rm $(docker ps -a -q) && docker rmi -f $(docker images -a -q)
-````
+```
 
 ## To prune all containers
 
